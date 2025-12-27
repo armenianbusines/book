@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ԵՐԵՔ - Զաքար Գրիգորյան</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --paper: #ffffff;
+            --text: #1a1a1a;
+            --accent: #1a3a5f;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* ՇԱՊԻԿ */
+        #cover-page {
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .book-cover-img {
+            width: 320px;
+            height: auto;
+            border-radius: 5px 20px 20px 5px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .book-cover-img:hover { transform: scale(1.03); }
+
+        /* ԳՐՔԻ ՆԵՐՍԸ */
+        #book-container {
+            display: none;
+            width: 95%;
+            max-width: 800px;
+            height: 90vh;
+            background: var(--paper);
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            padding: 50px 60px;
+            box-sizing: border-box;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .page.active { display: flex; }
+
+        h1 { color: var(--accent); text-align: center; font-size: 2.2rem; margin-top: 0; }
+        h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; color: #333; margin-top: 0; }
+        p { line-height: 1.8; font-size: 1.35rem; text-align: justify; margin-bottom: 20px; text-indent: 35px; color: var(--text); }
+
+        .quote {
+            background: #f4f7f9;
+            border-left: 6px solid var(--accent);
+            padding: 20px;
+            font-style: italic;
+            margin: 20px 0;
+            text-indent: 0;
+            font-size: 1.2rem;
+        }
+
+        /* ԿՈՃԱԿՆԵՐ */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            display: none;
+            gap: 20px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .btn:disabled { background: #555; cursor: not-allowed; }
+
+        @media (max-width: 600px) {
+            .page { padding: 30px 20px; }
+            p { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="cover-page" onclick="openBook()">
+    <img src="Blue Soft Book Cover Mockup Pinterest Pin.jpg" alt="Կազմ" class="book-cover-img">
+    <p style="color: white; margin-top: 15px;">Սեղմեք կազմին՝ կարդալու համար</p>
+</div>
+
+<div id="book-container">
+    <div class="page active">
+        <h1>ԵՐԵՔ․․․</h1>
+        <h2>Ներածություն</h2>
+        <p>Կյանքում երեք հիմնասյուներ կան, որոնք առաջնորդում են մեզ մեր ճանապարհին. հույս, հավատ և սեր: Սրանք այն արժեքներն են, որոնք պահում են հոգին, կոփում են մարդուն և միավորում Աստծուն: Այս գրքում մենք կանդրադառնանք դրանցից յուրաքանչյուրին՝ ուսումնասիրելով նրանց իմաստը, զորությունն ու տեղը մեր կյանքում: Եվ ինչպես գրված է Սուրբ Գրքում՝ Իրենցից մեծագույնը սերն է:</p>
+        <p>Մարդու կյանքը երբեք ուղիղ գիծ չէ․ այն լեցուն է ճանապարհներով, խաչմերուկներով, վերելքներով և անկումներով։ Երբեմն թվում է՝ ամեն բան խավարում է, և ոչ մի ելք չկա, սակայն հենց այդ պահին է, որ մեր ներսում շարժվում են երեք հավերժական ուժեր՝ Հույսը, Հավատը և Սերը։ Առանձին վերցրած՝ դրանք յուրաքանչյուրը կարող են մարդուն պահել կանգուն, սակայն միայն միասին են դառնում այն երրորդությունը, որ լուսավորում է ամբողջական կյանքը։</p>
+    </div>
+
+    <div class="page">
+        <h2>Հույս</h2>
+        <p>Հույսը լույս է խավարի մեջ, այն մխիթարությունն է դժվար պահերին: Այն թույլ է տալիս մեզ վեր կենալ նույնիսկ այն ժամանակ, երբ աշխարհն թվում է դաժան: Ինչպես Դավիթ թագավորը, որը փորձությունների միջով անցնելով, իր հույսը դրեց Աստծո վրա և հաղթանակեց, մենք ևս պիտի մեր սրտի լույսը պահենք հավատքի միջոցով:</p>
+        <div class="quote">
+            "Արդ, ով որ սպասում է Տիրոջը, նորոգվում է զորությամբ, վեր են բարձրանում արծվի պես, վազում են ու չեն տկարանում, քայլում են ու չեն հոգնում" (Եսայի 40:31):
+        </div>
+        <p>Հույսը նման է փոքրիկ ճրագի, որ երբեմն թուլանում է քամուց, բայց երբեք չի մարում։ Այն մարդուն հիշեցնում է, որ նույնիսկ ամենամութ գիշերը լուսաբացին է ավարտվում։ Եթե հավատը արմատ է, սերը՝ պտուղ, ապա հույսը ճանապարհն է, որ տանում է դեպի այդ արդյունքը։ Հույսն է, որ թույլ է տալիս վեր կենալ ամեն անկումից և տեսնել հեռվում փայլող լույսը։</p>
+    </div>
+
+    <div class="page">
+        <h2>Հավատ</h2>
+        <p>Հավատը կամուրջ է մեր և Աստծո միջև: Այն վստահություն է, որ Աստված առաջնորդում է մեզ ճիշտ ճանապարհով, նույնիսկ երբ մենք չենք տեսնում այդ ուղին:</p>
+        <div class="quote">
+            "Երանի նրանց, որոնք չեն տեսել ու հավատում են" (Հովհաննես 20:29):
+        </div>
+        <p>Հավատը մարդու հոգու ներքին կուռ ամրոցն է։ Առանց հավատի՝ հույսը կարող է դառնալ խաբկանք, իսկ սերը՝ վառվել ու մարել։ Հավատը ամրացնում է հույսը և սերը դարձնում անկեղծ ու տևական։ Հավատը չի սահմանափակվում կրոնական ըմբռնումներով․ այն ավելի խորն է՝ վստահություն կյանքի իմաստի, մարդկային արժանապատվության և բարու հաղթանակի հանդեպ։ Հավատը նաև պատասխանատվություն է. եթե մենք հավատում ենք բարության ուժին, ապա պարտավոր ենք այդ հավատը մեր գործերով հաստատել։</p>
+    </div>
+
+    <div class="page">
+        <h2>Սեր</h2>
+        <p>Եվ վերջապես՝ սերը: Սերը ամենամեծն է, քանի որ այն ոչ միայն կապում է մեզ միմյանց հետ, այլև Աստծո հետ: Աստված Ինքն է սեր, և մեր առաքելությունը այս աշխարհում այդ սերը տարածելն է:</p>
+        <div class="quote">
+            "Եթե մարդկանց ու հրեշտակների լեզուներով խոսեմ, բայց սեր չունենամ, ես ոչինչ եմ..." (Ա Կորնթացիներին 13:1)
+        </div>
+        <p>Սերն անհուն է, այն չի ճանաչում սահմաններ, չի պահանջում փոխհատուցում: Սերը ամենազոր ուժն է, որով աշխարհը ստեղծվեց, որով մենք ապրում ենք ու շնչում: Սերը բոլոր զգացմունքներից ամենաբարձրն է։ Այն վեր է անցողիկից, այն կարող է համբերել, ներել, բուժել և վերածնել: Այն շարժիչ ուժ է, որ դարձնում է կյանքը լիարժեք և անսահման գեղեցիկ։</p>
+    </div>
+
+    <div class="page">
+        <p>Պատմությունը ցույց է տվել, որ հույսը, հավատը և սերը միշտ եղել են ժողովուրդների ու անհատների գոյատևման գլխավոր ուժը։ Երբ պատերազմներն ու փորձությունները խլել են ամեն ինչ, մարդիկ շարունակել են ապրել, քանի որ ունեցել են հույս՝ որ խաղաղ օրերը կվերադառնան, հավատ՝ որ արդարությունը կհաղթի, և սեր՝ որ իրենց ընտանիքները կրկին կհամախմբվեն։</p>
+        <p>Պատկերացնենք հիվանդության դեմ պայքարող մարդու։ Բժիշկները երբեմն կարող են ասել, որ բուժումը գրեթե անհնար է, սակայն հենց հույսն է, որ հիվանդին ուժ է տալիս չհանձնվելու։ Հավատը, որ կյանքն արժե ապրել մինչև վերջին վայրկյանը, նրան տալիս է հոգու խաղաղություն։ Իսկ ընտանիքի սերը՝ հոգատարությունը, աչքերում փայլող արցունքները, դառնում են կյանքի ամենամեծ դեղամիջոցը։</p>
+        <p>Երբ հույսը, հավատը և սերը միավորվում են, մարդը ստանում է ամբողջականություն։ Հույսն ուժ է տալիս առաջ գնալու, հավատը ուժ է տալիս չընկնելու, իսկ սերը՝ ապրելու։</p>
+    </div>
+
+    <div class="page">
+        <h2>Եզրակացություն</h2>
+        <p>Այս երեք արժեքները մեզ տրված են, որպեսզի կյանքի ճանապարհին չկորցնենք մեր հոգու լույսը: Հույսը մեզ ուժ է տալիս, հավատը՝ հիմք, իսկ սերը՝ նպատակ: Աստված մեզ սիրեց, որպեսզի մենք էլ սիրենք. դա է կյանքի ամենամեծ խորհուրդը:</p>
+        <p>Երբ փորձում ենք պատկերացնել մարդու կյանքը առանց այս երեք արժեքների, այն դառնում է դատարկ։ Հույսը տալիս է նպատակ, հավատը՝ վստահություն, իսկ սերը՝ ուրախություն։ Միասին դրանք ձևավորում են «եռասյուն կյանքը», որի վրա հիմնվում է մարդկային գոյությունը։</p>
+        <div class="quote">
+            "Ի վերջո մնում են հավատը, հույսը և սերը. բայց ամենամեծը սերն է" (Ա Կորնթացիներին 13:13):
+        </div>
+        <p>Արևը նոր էր զարթնում, և նրա թեթև ոսկե շողերը մեղմորեն լցվում էին ձորերի վրա։ Հույսը կարծես փոքրիկ ձայն էր, որը լուռ, բայց հաստատակամ, ասել էր՝ «Ամեն ինչ լավ կլինի»։ Նրանք զգացին մի մեծ ճշմարտություն. հույսը միայն սպասել չէ, հավատը միայն սպասավոր լինել չէ, սերը միայն զգալ չէ – դրանք միասին են կյանքը ստեղծում։</p>
+        <h2 style="text-align: center; border:none; margin-top:30px;">ՎԵՐՋ</h2>
+        <p style="text-align: center; text-indent: 0; font-weight: bold;">Հեղինակ՝ Զաքար Գրիգորյան</p>
+    </div>
+</div>
+
+<div class="nav-buttons" id="nav-btns">
+    <button class="btn" id="prevBtn" onclick="move(-1)">Նախորդ</button>
+    <button class="btn" id="nextBtn" onclick="move(1)">Հաջորդ</button>
+</div>
+
+<script>
+    let current = 0;
+    const pages = document.querySelectorAll('.page');
+
+    function openBook() {
+        document.getElementById('cover-page').style.display = 'none';
+        document.getElementById('book-container').style.display = 'block';
+        document.getElementById('nav-btns').style.display = 'flex';
+        update();
+    }
+
+    function move(step) {
+        pages[current].classList.remove('active');
+        current += step;
+        pages[current].classList.add('active');
+        update();
+        document.querySelector('.page.active').scrollTop = 0;
+    }
+
+    function update() {
+        document.getElementById('prevBtn').disabled = (current === 0);
+        document.getElementById('nextBtn').disabled = (current === pages.length - 1);
+    }
+</script>
+
+</body>
+</html>
