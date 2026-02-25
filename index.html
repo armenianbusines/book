@@ -8,12 +8,13 @@
         :root {
             --royal-blue: #1a3a5f;
             --gold: #c5a059;
-            --paper: #f9f7f2;
+            --paper: #f4f1ea;
             --text: #2c3e50;
+            --dark-bg: #0f172a;
         }
 
         body {
-            background: #121212;
+            background: var(--dark-bg);
             font-family: 'Times New Roman', serif;
             margin: 0;
             display: flex;
@@ -26,44 +27,34 @@
         #cover-section {
             text-align: center;
             cursor: pointer;
-            perspective: 1000px;
+            perspective: 1500px;
         }
 
         .book-card {
             width: 320px;
             height: 480px;
             background: var(--royal-blue);
-            border-radius: 5px 15px 15px 5px;
-            box-shadow: 20px 20px 60px rgba(0,0,0,0.8);
-            border-left: 10px solid #0d2542;
+            border-radius: 5px 20px 20px 5px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.9);
+            border-left: 15px solid #081627;
             position: relative;
-            overflow: hidden;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
-            color: white;
-            transition: transform 0.4s ease;
+            transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        .book-card:hover { transform: rotateY(-10deg); }
-
-        .book-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            position: absolute;
-            opacity: 0.9;
+        .book-card:hover {
+            transform: rotateY(-20deg) translateX(20px);
         }
 
         .cover-content {
-            position: relative;
-            z-index: 2;
+            border: 1px solid var(--gold);
+            padding: 40px 20px;
+            width: 75%;
+            background: rgba(26, 58, 95, 0.4);
+            color: white;
             text-align: center;
-            padding: 20px;
-            background: rgba(26, 58, 95, 0.7);
-            border: 2px solid var(--gold);
-            width: 70%;
         }
 
         /* ԸՆԹԵՐՑԱՐԱՆ */
@@ -73,8 +64,8 @@
             max-width: 850px;
             height: 90vh;
             background: var(--paper);
-            border-radius: 8px;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+            border-radius: 4px;
+            box-shadow: 0 20px 100px rgba(0,0,0,1);
             position: relative;
             overflow: hidden;
         }
@@ -82,67 +73,67 @@
         .header {
             background: var(--royal-blue);
             color: var(--gold);
-            padding: 15px 30px;
+            padding: 15px;
             text-align: center;
-            font-size: 1.4rem;
-            letter-spacing: 2px;
-            font-weight: bold;
-            border-bottom: 3px solid var(--gold);
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            border-bottom: 2px solid var(--gold);
         }
 
         .content {
-            padding: 40px 60px;
-            height: calc(100% - 160px);
+            padding: 50px 70px;
+            height: calc(100% - 170px);
             overflow-y: auto;
-            color: var(--text);
             line-height: 1.9;
             font-size: 1.3rem;
+            color: var(--text);
         }
 
         .page { display: none; }
-        .page.active { display: block; }
+        .page.active { display: block; animation: fadeInPage 0.6s ease; }
 
-        h2 { color: var(--royal-blue); text-align: center; margin-top: 0; font-size: 2rem; }
+        h2 { color: var(--royal-blue); text-align: center; font-size: 1.8rem; margin-bottom: 25px; border-bottom: 1px double var(--gold); display: inline-block; width: 100%; padding-bottom: 10px; }
         p { text-align: justify; text-indent: 40px; margin-bottom: 20px; }
         
         .scripture {
-            margin: 30px 0;
-            padding: 20px;
-            border-top: 1px solid var(--gold);
-            border-bottom: 1px solid var(--gold);
+            margin: 35px 0;
+            padding: 25px;
+            border-left: 4px solid var(--gold);
             font-style: italic;
-            text-align: center;
-            color: #555;
-            background: rgba(197, 160, 89, 0.05);
+            background: #ebe7de;
+            color: #444;
         }
 
         .footer {
             position: absolute;
             bottom: 0;
             width: 100%;
-            height: 70px;
-            background: #eee;
+            height: 80px;
+            background: #e2ddd2;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 20px;
+            gap: 40px;
         }
 
         .btn {
             background: var(--royal-blue);
-            color: white;
+            color: #fff;
             border: none;
-            padding: 10px 25px;
+            padding: 12px 30px;
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
+            transition: 0.3s;
         }
 
-        .btn:disabled { background: #999; }
+        .btn:hover:not(:disabled) { background: #2c527a; transform: translateY(-2px); }
+        .btn:disabled { background: #ccc; cursor: not-allowed; }
+
+        @keyframes fadeInPage { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
 
         @media (max-width: 600px) {
-            .content { padding: 30px 20px; font-size: 1.1rem; }
-            .book-card { width: 260px; height: 400px; }
+            .content { padding: 30px 25px; font-size: 1.15rem; }
         }
     </style>
 </head>
@@ -150,21 +141,20 @@
 
 <div id="cover-section" onclick="openBook()">
     <div class="book-card">
-        <img src="Blue Soft Book Cover Mockup Pinterest Pin.jpg" alt="">
         <div class="cover-content">
-            <h1 style="margin:0; font-size: 2.5rem;">ԵՐԵՔ...</h1>
-            <div style="width: 50px; height: 2px; background: var(--gold); margin: 15px auto;"></div>
-            <p style="text-indent:0; font-size: 1rem; margin:0;">ՀՈՒՅՍ • ՀԱՎԱՏ • ՍԵՐ</p>
-            <p style="text-indent:0; font-size: 0.9rem; margin-top: 10px;">Զաքար Գրիգորյան</p>
+            <h1 style="margin:0; font-size: 3rem;">ԵՐԵՔ...</h1>
+            <p style="margin: 15px 0; letter-spacing: 2px;">ՀՈՒՅՍ • ՀԱՎԱՏ • ՍԵՐ</p>
+            <div style="width: 40%; height: 1px; background: var(--gold); margin: 20px auto;"></div>
+            <p style="font-size: 0.9rem; opacity: 0.8;">Զաքար Գրիգորյան</p>
         </div>
     </div>
-    <p style="color: var(--gold); margin-top: 20px;">Սեղմեք կազմին՝ կարդալու համար</p>
+    <p style="color: var(--gold); margin-top: 30px;">Բացել գիրքը</p>
 </div>
 
 <div id="reader">
     <div class="header">ՀՈՒՅՍ • ՀԱՎԱՏ • ՍԵՐ</div>
     
-    <div class="content">
+    <div class="content" id="book-content">
         <div class="page active">
             <h2>Ներածություն</h2>
             <p>Կյանքում երեք հիմնասյուներ կան, որոնք առաջնորդում են մեզ մեր ճանապարհին. հույս, հավատ և սեր: Սրանք այն արժեքներն են, որոնք պահում են հոգին, կոփում են մարդուն և միավորում Աստծուն:</p>
@@ -173,46 +163,126 @@
 
         <div class="page">
             <h2>Հույս</h2>
-            <p>Հույսը լույս է խավարի մեջ, այն մխիթարությունն է դժվար պահերին: Այն թույլ է տալիս մեզ վեր կենալ նույնիսկ այն ժամանակ, երբ աշխարհն թվում է դաժան: Ինչպես Դավիթ թագավորը, որը փորձությունների միջով անցնելով, իր հույսը դրեց Աստծո վրա և հաղթանակեց:</p>
-            <div class="scripture">
-                "Արդ, ով որ սպասում է Տիրոջը, նորոգվում է զորությամբ, վեր են բարձրանում արծվի պես..." (Եսայի 40:31)
-            </div>
-            <p>Հույսը նման է փոքրիկ ճրագի, որ երբեմն թուլանում է քամուց, բայց երբեք չի մարում։ Այն մարդուն հիշեցնում է, որ նույնիսկ ամենամութ գիշերը լուսաբացին է ավարտվում։</p>
+            <p>Հույսը լույս է խավարի մեջ, այն մխիթարությունն է դժվար պահերին: Այն թույլ է տալիս մեզ վեր կենալ նույնիսկ այն ժամանակ, երբ աշխարհը թվում է դաժան: Ինչպես աստղը նավաստու համար, այնպես էլ հույսը մոլորյալ հոգու համար ցույց է տալիս ափի տեղը:</p>
+            <div class="scripture">"Արդ, ով որ սպասում է Տիրոջը, նորոգվում է զորությամբ..." (Եսայի 40:31)</div>
         </div>
 
         <div class="page">
             <h2>Հավատ</h2>
             <p>Հավատը կամուրջ է մեր և Աստծո միջև: Այն վստահություն է, որ Աստված առաջնորդում է մեզ ճիշտ ճանապարհով, նույնիսկ երբ մենք չենք տեսնում այդ ուղին:</p>
-            <div class="scripture">
-                "Երանի նրանց, որոնք չեն տեսել ու հավատում են" (Հովհաննես 20:29)
-            </div>
-            <p>Հավատը վստահություն է, որ նույնիսկ կյանքի ամենախոր ճգնաժամերը չեն կարող մեզ բաժանել Աստծո սիրուց: Այն նաև պատասխանատվություն է՝ մեր գործերով հաստատելու մեր հավատը:</p>
+            <div class="scripture">"Երանի նրանց, որոնք չեն տեսել ու հավատում են:" (Հովհաննես 20:29)</div>
         </div>
 
         <div class="page">
             <h2>Սեր</h2>
-            <p>Եվ վերջապես՝ սերը: Սերը ամենամեծն է, քանի որ այն ոչ միայն կապում է մեզ միմյանց հետ, այլև Աստծո հետ: Աստված Ինքն է սեր, և մեր առաքելությունը այդ սերը տարածելն է:</p>
-            <div class="scripture">
-                "Եթե մարդկանց ու հրեշտակների լեզուներով խոսեմ, բայց սեր չունենամ, ես ոչինչ եմ..." (Ա Կորնթացիներին 13:1)
-            </div>
-            <p>Սերը բոլոր զգացմունքներից ամենաբարձրն է։ Այն վեր է անցողիկից, այն կարող է համբերել, ներել, բուժել և վերածնել։</p>
+            <p>Եվ վերջապես՝ սերը: Սերը ամենամեծն է, քանի որ այն ոչ միայն կապում է մեզ միմյանց հետ, այլև Աստծո հետ: Աստված Ինքն է սեր:</p>
+            <div class="scripture">"Եթե սեր չունենամ, ես ոչինչ եմ..." (Ա Կորնթացիներին 13:1)</div>
         </div>
 
         <div class="page">
-            <h2>Ավարտ</h2>
-            <p>Արևը նոր էր զարթնում, և նրա թեթև ոսկե շողերը մեղմորեն լցվում էին ձորերի վրա։ Մարդիկ կանգնում էին ու նայում հեռուն... Հույսը կարծես փոքրիկ ձայն էր, որն ասում էր՝ «Ամեն ինչ լավ կլինի»։</p>
-            <p>Նրանք զգացին մի մեծ ճշմարտություն. հույսը միայն սպասել չէ, հավատը միայն սպասավոր լինել չէ, սերը միայն զգալ չէ – դրանք միասին են կյանքը ստեղծում։</p>
-            <div class="scripture">
-                "Ի վերջո մնում են հավատը, հույսը և սերը. բայց ամենամեծը սերն է" (Ա Կորնթացիներին 13:13)
-            </div>
-            <h3 style="text-align: center; color: var(--royal-blue);">ՎԵՐՋ</h3>
-            <p style="text-align: center; text-indent:0; font-weight: bold;">Հեղինակ՝ Զաքար Գրիգորյան</p>
+            <h2>Ճամփորդը և Լեռը</h2>
+            <p>Մի անանուն ճամփորդ կանգնած էր հսկայական լեռան ստորոտին: Նրա աչքերում հոգնություն կար, իսկ ուսերին՝ անցյալի ծանր բեռը: Ճանապարհը դեպի գագաթ անհնարին էր թվում:</p>
+            <p>Նա մի պահ նստեց քարին ու մտածեց. «Ինչո՞ւ շարունակել»: Հենց այդ պահին նրա սրտում մի թույլ շշուկ լսվեց: Դա <b>Հույսն</b> էր:</p>
+        </div>
+
+        <div class="page">
+            <h2>Հույսի առաջին քայլը</h2>
+            <p>Հույսը չասաց, թե ճանապարհը հեշտ կլինի: Այն պարզապես ասաց. «Երկնքում աստղեր կան, որոնք դեռ չես տեսել»: Ճամփորդը վեր կացավ և սկսեց հավատալ, որ լեռան հետևում մի նոր աշխարհ կա:</p>
+        </div>
+
+        <div class="page">
+            <h2>Փորձության ժամը</h2>
+            <p>Կեսճանապարհին փոթորիկ սկսվեց: Տեսողությունը դարձավ անօգուտ: Այստեղ էր, որ Հույսին միացավ <b>Հավատը</b>: Այն փակեց ճամփորդի աչքերը և բացեց նրա ներքին տեսողությունը:</p>
+        </div>
+
+        <div class="page">
+            <h2>Ճանապարհի հանդիպումը</h2>
+            <p>Բարձրանալիս ճամփորդը տեսավ մեկ ուրիշին, ով նույնպես մրսում էր: Նա մեկնեց ձեռքը և կիսեց իր վերջին հացը: Սա <b>Սիրո</b> առաջին դասն էր:</p>
+        </div>
+
+        <div class="page">
+            <h2>Երեքի Միասնությունը</h2>
+            <p>Գագաթին հասնելիս նա հասկացավ. Հույսը նրան մղեց սկսելու, Հավատը պահեց ընթացքի մեջ, իսկ Սերը իմաստ տվեց այդ ամենին:</p>
+        </div>
+
+        <div class="page">
+            <h2>Լույսի Տեսիլքը</h2>
+            <p>Արևը նոր էր զարթնում: Ճամփորդը կանգնել ու նայում էր հեռուն: Նա զգաց մի մեծ ճշմարտություն. դրանք միասին են կյանքը ստեղծում:</p>
+        </div>
+
+        <div class="page">
+            <h2>Իջվածք դեպի Հովիտը</h2>
+            <p>Գագաթին հասնելը վերջը չէր, այլ միայն սկիզբը: Ճամփորդը հասկացավ, որ լույսը, որը նա ստացել էր բարձունքում, պետք է տաներ ներքև՝ այնտեղ, որտեղ մարդիկ դեռ մթության մեջ էին:</p>
+            <p>Իջնելն ավելի դժվար էր, քան բարձրանալը: Ծնկները դողում էին, իսկ քամին այժմ հարվածում էր թիկունքից: Բայց նրա սրտում այլևս վախ չկար, այլ միայն պատասխանատվություն:</p>
+        </div>
+
+        <div class="page">
+            <h2>Մոռացված Գյուղը</h2>
+            <p>Ճանապարհի վերջում նա հասավ մի գյուղի, որտեղ մարդիկ կորցրել էին իրենց ժպիտը: Նրանց հողերը չորացել էին, իսկ հայացքները դատարկ էին: Նրանք նայում էին ճամփորդին կասկածանքով:</p>
+            <p>«Ի՞նչ ես բերել մեզ լեռից»,— հարցրեց մի ծերունի: Ճամփորդը չպատասխանեց խոսքերով: Նա պարզապես նստեց նրանց կողքին և սկսեց լսել նրանց ցավը:</p>
+        </div>
+
+        <div class="page">
+            <h2>Լսելու Ուժը</h2>
+            <p>Սերը սկսվում է լսելուց: Ճամփորդը հասկացավ, որ մարդիկ կարիք ունեն ոչ թե քարոզի, այլ ներկայության: Նա օգնեց վերանորոգել փլված պատերը և ջուր բերեց հեռու աղբյուրից:</p>
+            <p>Գյուղացիները սկսեցին նկատել, որ նրա աչքերում մի անսովոր կրակ կա: Դա այն նույն <b>Հույսն</b> էր, որը նրան բարձրացրել էր լեռան գագաթը:</p>
+        </div>
+
+        <div class="page">
+            <h2>Կասկածի Գիշերը</h2>
+            <p>Մի գիշեր, երբ հուսահատությունը նորից պատեց գյուղը, ճամփորդը զգաց իր սեփական ուժերի սպառումը: «Արդյո՞ք ես կարող եմ փոխել նրանց ճակատագիրը»,— մտորում էր նա:</p>
+            <p>Այդ պահին նա հիշեց <b>Հավատը</b>: Հավատը նրան հուշեց. «Դու չես փոխում աշխարհը, դու պարզապես սերմ ես ցանում: Աստված է տալիս աճը»:</p>
+        </div>
+
+        <div class="page">
+            <h2>Առաջին Ծիլերը</h2>
+            <p>Հաջորդ առավոտյան մի երեխա եկավ նրա մոտ և տվեց մի փոքրիկ, դաշտային ծաղիկ: Դա նշան էր: Գյուղի սառույցը սկսեց հալվել: Մարդիկ սկսեցին օգնել միմյանց:</p>
+            <p>Հույսը վարակիչ է: Երբ մեկը սկսում է հավատալ լավին, մյուսները նույնպես սկսում են տեսնել լույսի շողերը սեփական խավարում:</p>
+        </div>
+
+        <div class="page">
+            <h2>Սիրո Հացը</h2>
+            <p>Գյուղում մեծ սեղան բացվեց: Մարդիկ բերեցին այն քիչը, ինչ ունեին: Սա այլևս միայն սնունդ չէր, սա հաղորդություն էր: Սերը միավորեց նրանց, ովքեր երեկ օտար էին:</p>
+            <p>Ճամփորդը տեսավ, թե ինչպես է <b>Սերը</b> դառնում ամենահզոր զենքը չարության և նախանձի դեմ: Այնտեղ, որտեղ կա սեր, վախը տեղ չունի:</p>
+        </div>
+
+        <div class="page">
+            <h2>Ճանապարհի Շարունակությունը</h2>
+            <p>Ժամանակն էր շարժվել առաջ: Գյուղն այլևս մթության մեջ չէր: Ճամփորդը հավաքեց իր իրերը: Նա հասկացավ, որ իր առաքելությունը ոչ թե մնալն է, այլ լույսը տարածելը:</p>
+            <p>«Մնա՛ մեզ հետ»,— խնդրում էին նրան: Բայց նա ժպտալով ասաց. «Լույսը պատկանում է բոլորին: Ես պետք է գնամ հաջորդ ձորը»:</p>
+        </div>
+
+        <div class="page">
+            <h2>Անտեսանելի Ուղեկիցները</h2>
+            <p>Քայլելիս նա զգում էր, որ Հույսը, Հավատը և Սերը այլևս պարզապես գաղափարներ չեն: Նրանք դարձել էին նրա շնչառությունը: Նրանք նրա անտեսանելի ուղեկիցներն էին ամեն քայլափոխի:</p>
+            <p>Նա այլևս չէր վախենում մենակությունից, որովհետև գիտեր՝ ով ունի այս երեքը, նա ունի ամեն ինչ:</p>
+        </div>
+
+        <div class="page">
+            <h2>Ժառանգությունը</h2>
+            <p>Տարիներ անց, ճամփորդի անունը մոռացվեց, բայց նրա թողած հետքը մնաց: Մարդիկ սկսեցին պատմել «Երեքի» մասին իրենց զավակներին: Պատմությունը դարձավ կենդանի աղբյուր:</p>
+            <p>Յուրաքանչյուր ոք, ով կարդում է այս պատմությունը, դառնում է այդ ճամփորդի շարունակությունը: Մենք բոլորս ճանապարհի վրա ենք:</p>
+        </div>
+
+        <div class="page">
+            <h2>Հավերժական Արձագանք</h2>
+            <p>Այսպիսով, պատմությունը չի ավարտվում: Այն արձագանքում է ամեն մի բարի գործի, ամեն մի աղոթքի և ամեն մի ներողության մեջ:</p>
+            <div class="scripture">"Եվ աշխարհը կանցնի, բայց նա, ով անում է Աստծո կամքը, կմնա հավիտյան:"</div>
+            <p>Պահպանեք Հույսը, ամրացրեք Հավատը և ապրեք Սիրով:</p>
+        </div>
+
+        <div class="page">
+            <h2>Վերջաբան</h2>
+            <p>Գիրքը փակվում է, բայց կյանքի էջերը նոր են բացվում ձեր առջև: Թող այս երեքը լինեն ձեր կողմնացույցը կյանքի բոլոր ծովերում:</p>
+            <div class="scripture">"Ի վերջո մնում են հավատը, հույսը և սերը. բայց ամենամեծը սերն է:" (Ա Կորնթացիներին 13:13)</div>
+            <h3 style="text-align: center; color: var(--royal-blue); margin-top: 50px;">ՎԵՐՋ</h3>
+            <p style="text-align: center; text-indent: 0; font-weight: bold;">Հեղինակ՝ Զաքար Գրիգորյան</p>
         </div>
     </div>
 
     <div class="footer">
         <button class="btn" id="prev" onclick="changePage(-1)">Նախորդ</button>
-        <span id="page-info">1 / 5</span>
+        <span id="page-info">1 / 21</span>
         <button class="btn" id="next" onclick="changePage(1)">Հաջորդ</button>
     </div>
 </div>
@@ -236,7 +306,7 @@
         document.getElementById('prev').disabled = (current === 0);
         document.getElementById('next').disabled = (current === pages.length - 1);
         
-        document.querySelector('.content').scrollTop = 0;
+        document.getElementById('book-content').scrollTop = 0;
     }
 </script>
 
